@@ -104,7 +104,10 @@ download_and_install() {
         cp -R "${TMP_DIR}/jxe-glory-termux-arm64/." "$INSTALL_DIR/"
         chmod +x "${INSTALL_DIR}/JXEGLORY"
         [ -f "${INSTALL_DIR}/JXEGLORY.bin" ] && chmod +x "${INSTALL_DIR}/JXEGLORY.bin"
-        if [ -f "${INSTALL_DIR}/requirements.txt" ]; then
+        if [ -d "${INSTALL_DIR}/wheels" ] && [ -f "${INSTALL_DIR}/requirements.txt" ]; then
+            log_info "Installing prebuilt Termux runtime dependencies..."
+            pip install --no-cache-dir --no-index --find-links="${INSTALL_DIR}/wheels" -r "${INSTALL_DIR}/requirements.txt"
+        elif [ -f "${INSTALL_DIR}/requirements.txt" ]; then
             log_info "Installing Python runtime dependencies for Termux..."
             pip install --no-cache-dir -r "${INSTALL_DIR}/requirements.txt"
         fi
