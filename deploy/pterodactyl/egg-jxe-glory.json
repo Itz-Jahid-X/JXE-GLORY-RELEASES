@@ -1,0 +1,52 @@
+{
+  "_comment": "DO NOT EDIT: FILE GENERATED AUTOMATICALLY BY PTERODACTYL PANEL - PTERODACTYL.IO",
+  "meta": {
+    "version": "PTDL_v2",
+    "update_url": null
+  },
+  "exported_at": "2026-12-01T00:00:00+00:00",
+  "name": "JXE GLORY",
+  "author": "Itz-Jahid-X",
+  "description": "JXE GLORY compiled binary runner for Pterodactyl.",
+  "features": null,
+  "docker_images": {
+    "Debian": "ghcr.io/parkervcp/yolks:debian"
+  },
+  "file_denylist": [],
+  "startup": "bash ./start.sh",
+  "config": {
+    "files": "{}",
+    "startup": "{\"done\": \"Web Server Online\"}",
+    "logs": "{}",
+    "stop": "^C"
+  },
+  "scripts": {
+    "installation": {
+      "script": "#!/bin/bash\napt-get update && apt-get install -y curl tar ca-certificates\ncd /mnt/server\ncurl -fsSL https://raw.githubusercontent.com/Itz-Jahid-X/JXE-GLORY-RELEASES/main/deploy/pterodactyl/start.sh -o start.sh\nchmod +x start.sh\nJXE_INSTALL_DIR=/mnt/server JXE_BIN_DIR=/mnt/server JXE_NO_AUTOSTART=1 curl -fsSL https://raw.githubusercontent.com/Itz-Jahid-X/JXE-GLORY-RELEASES/main/install.sh | JXE_INSTALL_DIR=/mnt/server JXE_BIN_DIR=/mnt/server JXE_NO_AUTOSTART=1 bash || true\n",
+      "container": "debian:bookworm-slim",
+      "entrypoint": "bash"
+    }
+  },
+  "variables": [
+    {
+      "name": "Admin Password",
+      "description": "Admin panel password for JXE GLORY",
+      "env_variable": "ADMIN_PASSWORD",
+      "default_value": "JXE",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "required|string|max:64",
+      "field_type": "text"
+    },
+    {
+      "name": "Data Directory",
+      "description": "Directory for persistent squads, users, and caches",
+      "env_variable": "JXE_DATA_DIR",
+      "default_value": "/home/container/data",
+      "user_viewable": true,
+      "user_editable": true,
+      "rules": "required|string|max:128",
+      "field_type": "text"
+    }
+  ]
+}

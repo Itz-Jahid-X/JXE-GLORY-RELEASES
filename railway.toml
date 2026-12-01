@@ -1,0 +1,8 @@
+[build]
+builder = "DOCKERFILE"
+dockerfilePath = "deploy/railway/Dockerfile"
+
+[deploy]
+startCommand = "JXEGLORY"
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 10
