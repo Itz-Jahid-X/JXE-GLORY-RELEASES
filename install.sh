@@ -103,8 +103,11 @@ download_and_install() {
         tar -xzf "${TMP_DIR}/${ASSET}" -C "$TMP_DIR"
         cp -R "${TMP_DIR}/jxe-glory-termux-arm64/." "$INSTALL_DIR/"
         chmod +x "${INSTALL_DIR}/JXEGLORY"
-        log_info "Installing Python runtime dependencies for Termux..."
-        pip install --no-cache-dir -r "${INSTALL_DIR}/requirements.txt"
+        [ -f "${INSTALL_DIR}/JXEGLORY.bin" ] && chmod +x "${INSTALL_DIR}/JXEGLORY.bin"
+        if [ -f "${INSTALL_DIR}/requirements.txt" ]; then
+            log_info "Installing Python runtime dependencies for Termux..."
+            pip install --no-cache-dir -r "${INSTALL_DIR}/requirements.txt"
+        fi
         ln -sf "${INSTALL_DIR}/JXEGLORY" "${BIN_DIR}/JXEGLORY"
     else
         if [ -n "${JXE_INSTALL_DIR:-}" ]; then
